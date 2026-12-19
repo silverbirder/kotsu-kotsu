@@ -5,9 +5,9 @@ import { env } from "@/env";
 export default {
   schema: "./src/server/db/schema.ts",
   out: "./src/server/db/generated",
-  driver: "pg",
+  dialect: "postgresql",
   dbCredentials: {
-    connectionString: env.DATABASE_URL,
+    url: env.DATABASE_URL,
   },
   tablesFilter: ["kotsu-kotsu_*"],
 } satisfies Config;
