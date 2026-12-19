@@ -5,12 +5,13 @@ import { api } from "@/trpc/server";
 import { Container, Stack, Title } from "@mantine/core";
 
 type Props = {
-  params: {
+  params: Promise<{
     notebookId: string;
     pageId: string;
-  };
+  }>;
 };
-export default async function Page({ params: { notebookId, pageId } }: Props) {
+export default async function Page({ params }: Props) {
+  const { notebookId, pageId } = await params;
   const { notebook } = await api.notebook.getInfo({ id: Number(notebookId) });
   const res = await api.page.getDetail({ id: Number(pageId) });
   const { entries: _entries, select: _select, info } = res;

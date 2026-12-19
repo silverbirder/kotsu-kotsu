@@ -20,11 +20,12 @@ import {
 import dayjs from "dayjs";
 
 type Props = {
-  params: {
+  params: Promise<{
     notebookId: string;
-  };
+  }>;
 };
-export default async function Page({ params: { notebookId } }: Props) {
+export default async function Page({ params }: Props) {
+  const { notebookId } = await params;
   const { notebook } = await api.notebook.getInfo({ id: Number(notebookId) });
   const pages = await api.page.getList({ notebookId: Number(notebookId) });
   return (
