@@ -7,12 +7,13 @@ import { api } from "@/trpc/server";
 import { Button, Container, Title, Text, Flex, Stack } from "@mantine/core";
 
 type Props = {
-  params: {
+  params: Promise<{
     notebookId: string;
-  };
+  }>;
 };
 
-export default async function Page({ params: { notebookId } }: Props) {
+export default async function Page({ params }: Props) {
+  const { notebookId } = await params;
   const notebook = await api.notebook.getDetail({ id: Number(notebookId) });
   const pages = await api.page.getList({ notebookId: Number(notebookId) });
   const pageDetails = await Promise.all(
