@@ -1,12 +1,14 @@
 import { DrizzleAdapter } from "@auth/drizzle-adapter";
 import NextAuth from "next-auth";
-import { type Adapter } from "next-auth/adapters";
 import Google from "next-auth/providers/google";
 
 import { env } from "@/env";
 import { db } from "@/server/db";
 import {
-  createTable,
+  accounts,
+  sessions,
+  users,
+  verificationTokens,
   notebooks,
   notebookEntries,
   notebookEntryValueArraies,
@@ -187,7 +189,12 @@ export const {
       await createInitialNotebookForUser(user.id);
     },
   },
-  adapter: DrizzleAdapter(db, createTable) as Adapter,
+  adapter: DrizzleAdapter(db, {
+    usersTable: users,
+    accountsTable: accounts,
+    sessionsTable: sessions,
+    verificationTokensTable: verificationTokens,
+  }),
   providers: [
     Google({
       clientId: env.GOOGLE_CLIENT_ID,
